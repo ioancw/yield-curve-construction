@@ -96,7 +96,7 @@ From the paper, we still need to add:
 ### Basic Swap Valuation
 
 ```python
-from swap_basics import *
+from src.swap_basics import *
 
 # Create 5-year swap
 fixed_leg = create_annual_leg(0, 5)
@@ -125,7 +125,7 @@ print(f"PV: ${swap.pv_payer_swap():.2f}")  # Should be ~0
 ### Libor-Referenced Swap
 
 ```python
-from libor_swaps import *
+from src.libor_swaps import *
 
 # Create curves
 libor_curve = LiborCurve(rate=0.04)

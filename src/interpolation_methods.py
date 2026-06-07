@@ -16,6 +16,11 @@ from scipy.interpolate import interp1d, CubicSpline
 from typing import Literal, Tuple
 from dataclasses import dataclass
 
+try:  # package import
+    from .io_utils import output_path
+except ImportError:  # script import
+    from io_utils import output_path
+
 
 class InterpolatedYieldCurve:
     """
@@ -219,8 +224,8 @@ def compare_interpolation_methods(node_times: np.ndarray,
     ax.legend()
     
     plt.tight_layout()
-    plt.savefig(f'/mnt/user-data/outputs/{filename}', dpi=150, bbox_inches='tight')
-    
+    plt.savefig(output_path(filename), dpi=150, bbox_inches='tight')
+
     return fig
 
 
@@ -288,6 +293,10 @@ def analyze_interpolation_quality(node_times: np.ndarray,
 
 
 if __name__ == "__main__":
+    from io_utils import enable_utf8_stdout
+
+    enable_utf8_stdout()
+
     print("=" * 80)
     print("INTERPOLATION METHODS COMPARISON")
     print("=" * 80)

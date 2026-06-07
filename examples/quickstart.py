@@ -11,12 +11,21 @@ This script demonstrates the complete workflow:
 Run this to see everything working together!
 """
 
+import os
+import sys
+
 import numpy as np
+
+# Make the `src` package and sibling example modules importable.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from simple_bootstrap import (
     MarketSwap, SimpleYieldCurve, bootstrap_curve,
     evaluate_swap_pv, plot_bootstrapped_curve
 )
-from swap_basics import create_annual_leg, create_quarterly_leg
+from src.swap_basics import create_annual_leg, create_quarterly_leg
+from src.io_utils import enable_utf8_stdout
 
 
 def main():
@@ -201,4 +210,5 @@ This curve can now be used for:
     
 
 if __name__ == "__main__":
+    enable_utf8_stdout()
     main()

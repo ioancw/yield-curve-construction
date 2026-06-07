@@ -1,0 +1,12 @@
+# Long-end swap nodes for the piecewise curve (zero yields, percent).
+# The 2Y node is overridden at runtime to match the meeting-date short end
+# (kept here only so the node set is explicit).
+tenor,yield
+2,3.45
+3,3.45
+5,3.60
+7,3.75
+10,3.85
+15,3.95
+20,3.98
+30,3.95

@@ -25,8 +25,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 import matplotlib.pyplot as plt
 
-from swap_basics import SwapLeg
-from interpolation_methods import InterpolatedYieldCurve
+try:  # package import
+    from .swap_basics import SwapLeg
+    from .interpolation_methods import InterpolatedYieldCurve
+except ImportError:  # script import
+    from swap_basics import SwapLeg
+    from interpolation_methods import InterpolatedYieldCurve
 
 
 @dataclass
@@ -253,28 +257,21 @@ def value_sofr_swap(swap: SOFRSwap, sofr_curve: SOFRCurve) -> float:
         discount_factors_fixed
     )
     
-    # Floating leg PV
-    # Method 1: Sum of compounded rates (general)
+    # Floating leg PV: sum of compounded SOFR over each period, discounted.
+    # For a single curve this telescopes to p(0) - p(T_N); the explicit loop
+    # is kept because it generalises to non-flat accrual schedules.
     pv_float = 0.0
     t_prev = 0.0  # Start of swap
-    
+
     for i, t in enumerate(swap.floating_leg.payment_times):
         # Compounded rate over period
         compounded = sofr_curve.compounded_rate(t_prev, t)
         alpha = swap.floating_leg.accrual_fractions[i]
         df = sofr_curve.discount_factor(t)
-        
+
         pv_float += compounded * alpha * df
         t_prev = t
-    
-    # Method 2: Simplified (for single curve)
-    # PV_float = p(0) - p(T_N)
-    # This should match Method 1
-    pv_float_simplified = (
-        sofr_curve.discount_factor(0) - 
-        sofr_curve.discount_factor(swap.floating_leg.payment_times[-1])
-    )
-    
+
     # Return payer swap PV
     return pv_float - pv_fixed
 
@@ -509,7 +506,10 @@ class SOFRCurveBootstrapper:
 
 if __name__ == "__main__":
     from swap_basics import create_annual_leg, create_quarterly_leg
-    
+    from io_utils import enable_utf8_stdout
+
+    enable_utf8_stdout()
+
     print("=" * 80)
     print("SOFR CURVE CONSTRUCTION EXAMPLE")
     print("=" * 80)

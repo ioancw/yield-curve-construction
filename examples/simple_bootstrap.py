@@ -6,14 +6,21 @@ This is a practical implementation that uses numerical differentiation
 for the Jacobian. Later we can optimize with analytical derivatives.
 """
 
+import os
+import sys
+
 import numpy as np
 from typing import List, Tuple
 from dataclasses import dataclass
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
 
-from swap_basics import SwapLeg, create_annual_leg, create_quarterly_leg
-from libor_swaps import LiborCurve
+# Make the `src` package importable when running this script directly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.swap_basics import SwapLeg, create_annual_leg, create_quarterly_leg
+from src.libor_swaps import LiborCurve
+from src.io_utils import enable_utf8_stdout, output_path
 
 
 @dataclass
@@ -287,11 +294,13 @@ def plot_bootstrapped_curve(curve: SimpleYieldCurve,
     ax2.grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.savefig(f'/mnt/user-data/outputs/{filename}', dpi=150, bbox_inches='tight')
+    plt.savefig(output_path(filename), dpi=150, bbox_inches='tight')
     return fig
 
 
 if __name__ == "__main__":
+    enable_utf8_stdout()
+
     print("=" * 70)
     print("EXAMPLE: Bootstrap USD Swap Curve")
     print("=" * 70)

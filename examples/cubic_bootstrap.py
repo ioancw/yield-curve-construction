@@ -11,13 +11,20 @@ Key difference:
 - Cubic spline: Forward rates are smooth (C2 continuous)
 """
 
+import os
+import sys
+
 import numpy as np
 from typing import List, Tuple
 import matplotlib.pyplot as plt
 from dataclasses import dataclass
 
-from swap_basics import SwapLeg, create_annual_leg, create_quarterly_leg
-from interpolation_methods import InterpolatedYieldCurve
+# Make the `src` package importable when running this script directly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.swap_basics import SwapLeg, create_annual_leg, create_quarterly_leg
+from src.interpolation_methods import InterpolatedYieldCurve
+from src.io_utils import enable_utf8_stdout, output_path
 
 
 @dataclass
@@ -242,6 +249,8 @@ def compare_bootstrap_methods(market_swaps: List[MarketSwap]):
 
 
 if __name__ == "__main__":
+    enable_utf8_stdout()
+
     print("=" * 70)
     print("CUBIC SPLINE BOOTSTRAPPING EXAMPLE")
     print("=" * 70)
@@ -322,7 +331,7 @@ if __name__ == "__main__":
     ax.legend()
     
     plt.tight_layout()
-    plt.savefig('/mnt/user-data/outputs/bootstrap_comparison.png', dpi=150)
+    plt.savefig(output_path('bootstrap_comparison.png'), dpi=150)
     print("✓ Plot saved to outputs/bootstrap_comparison.png")
     
     print("\n" + "=" * 70)

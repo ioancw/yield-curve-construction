@@ -9,7 +9,11 @@ derived from discount curves (equation 5-7).
 import numpy as np
 from typing import Optional
 from dataclasses import dataclass
-from swap_basics import SwapLeg, DiscountCurve
+
+try:  # package import (e.g. ``from src import ...``)
+    from .swap_basics import SwapLeg, DiscountCurve
+except ImportError:  # script import (e.g. ``python src/libor_swaps.py``)
+    from swap_basics import SwapLeg, DiscountCurve
 
 
 class LiborCurve(DiscountCurve):
@@ -237,7 +241,10 @@ def calculate_par_swap_rate_libor_simplified(fixed_leg: SwapLeg,
 
 if __name__ == "__main__":
     from swap_basics import create_annual_leg, create_quarterly_leg
-    
+    from io_utils import enable_utf8_stdout
+
+    enable_utf8_stdout()
+
     print("=" * 70)
     print("Example: 5-Year USD Libor Swap")
     print("=" * 70)
@@ -295,7 +302,7 @@ if __name__ == "__main__":
         fixed_leg, floating_leg, libor_curve, funding_curve
     )
     print(f"\nPar swap rate with OIS funding: {par_rate_ois:.4%}")
-    print(f"  (higher than Libor-funded because OIS discounts less)")
+    print(f"  (differs from Libor-funded: lower discounting reweights the legs)")
     
     swap_ois = LiborSwap(fixed_leg, floating_leg, par_rate_ois, 
                          libor_curve, funding_curve)

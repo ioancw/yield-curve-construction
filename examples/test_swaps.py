@@ -5,14 +5,22 @@ This file demonstrates key concepts from the OpenGamma paper with
 practical examples.
 """
 
+import os
+import sys
+
 import numpy as np
 import matplotlib.pyplot as plt
-from swap_basics import (SwapLeg, DiscountCurve, InterestRateSwap,
-                         create_annual_leg, create_quarterly_leg,
-                         calculate_par_swap_rate)
-from libor_swaps import (LiborCurve, LiborSwap,
-                         calculate_par_swap_rate_libor,
-                         calculate_par_swap_rate_libor_simplified)
+
+# Make the `src` package importable when running this script directly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.swap_basics import (SwapLeg, DiscountCurve, InterestRateSwap,
+                             create_annual_leg, create_quarterly_leg,
+                             calculate_par_swap_rate)
+from src.libor_swaps import (LiborCurve, LiborSwap,
+                             calculate_par_swap_rate_libor,
+                             calculate_par_swap_rate_libor_simplified)
+from src.io_utils import enable_utf8_stdout, output_path
 
 
 def test_par_swap_has_zero_pv():
@@ -219,6 +227,8 @@ def demonstrate_convexity():
 
 
 if __name__ == "__main__":
+    enable_utf8_stdout()
+
     # Run all tests
     test_par_swap_has_zero_pv()
     test_simplified_vs_general_formula()
@@ -235,7 +245,7 @@ if __name__ == "__main__":
     
     try:
         plot = plot_swap_pv_profile(rate_scenarios, pvs)
-        plot.savefig('/mnt/user-data/outputs/swap_pv_profile.png', dpi=150, bbox_inches='tight')
+        plot.savefig(output_path('swap_pv_profile.png'), dpi=150, bbox_inches='tight')
         print("✓ Plot saved to outputs/swap_pv_profile.png")
     except Exception as e:
         print(f"Could not create plot: {e}")

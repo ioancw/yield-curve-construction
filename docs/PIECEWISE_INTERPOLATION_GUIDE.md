@@ -17,14 +17,14 @@ This is **exactly how modern OIS curves are built in practice!**
 ## 📁 Files Created
 
 ### Core Implementation
-- **[piecewise_interpolation.py](computer:///mnt/user-data/outputs/piecewise_interpolation.py)** ⭐⭐⭐
+- **[piecewise_interpolation.py](../src/piecewise_interpolation.py)** ⭐⭐⭐
   - `PiecewiseYieldCurve` class
   - `CurveSegment` dataclass
   - Helper functions for meeting dates and swaps
   - ~500 lines of production code
 
 ### Visualization
-- **[piecewise_interpolation.png](computer:///mnt/user-data/outputs/piecewise_interpolation.png)**
+- **[piecewise_interpolation.png](../outputs/piecewise_interpolation.png)**
   - Shows difference vs uniform interpolation
   - Forward rate comparison (key difference!)
   - Short end detail (0-2.5Y zoom)
@@ -159,7 +159,7 @@ forward = curve.forward_rate(t)
 ### Example 3: Integrate with Bootstrapping
 
 ```python
-from sofr_curves import SOFRCurveBootstrapper
+from src.sofr_curves import SOFRCurveBootstrapper
 
 # Bootstrap instruments
 bootstrapper = SOFRCurveBootstrapper(

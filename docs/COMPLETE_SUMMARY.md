@@ -161,8 +161,8 @@ where J is the Jacobian matrix: J[i,j] = ∂PV_i/∂r_j
 ### Price a New Swap
 
 ```python
-from simple_bootstrap import SimpleYieldCurve, evaluate_swap_pv
-from swap_basics import create_annual_leg, create_quarterly_leg
+from examples.simple_bootstrap import SimpleYieldCurve, evaluate_swap_pv
+from src.swap_basics import create_annual_leg, create_quarterly_leg
 
 # Load your bootstrapped curve
 curve = SimpleYieldCurve(node_times, node_yields)
@@ -180,7 +180,7 @@ print(f"Swap PV: ${pv:.2f}")
 ### Calculate PV01
 
 ```python
-from swap_sensitivities import calculate_pv01
+from src.swap_sensitivities import calculate_pv01
 
 pv01 = calculate_pv01(swap, curve_name='libor')
 print(f"PV01: ${pv01:.6f}")
@@ -189,7 +189,7 @@ print(f"PV01: ${pv01:.6f}")
 ### Bootstrap a New Curve
 
 ```python
-from simple_bootstrap import bootstrap_curve, MarketSwap
+from examples.simple_bootstrap import bootstrap_curve, MarketSwap
 
 # Define market swaps
 market_swaps = [...]  # Your swap quotes
@@ -266,13 +266,13 @@ From the OpenGamma paper, we still could add:
 
 ## 📁 Files Delivered
 
-All files are in `/mnt/user-data/outputs/`:
+Source lives in `src/`, runnable demos in `examples/`, generated plots in `outputs/`:
 
-**Core Modules:**
+**Core Modules (`src/`):**
 - `swap_basics.py` - Foundation
 - `libor_swaps.py` - Libor swaps
 - `swap_sensitivities.py` - Derivatives
-- `simple_bootstrap.py` - Curve construction ⭐
+- `examples/simple_bootstrap.py` - Curve construction ⭐
 
 **Testing & Examples:**
 - `test_swaps.py` - Comprehensive tests

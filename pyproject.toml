@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yield-curve-construction"
+version = "1.0.0"
+description = "Modern yield curve construction for fixed income markets (swaps, LIBOR, SOFR)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21.0",
+    "scipy>=1.7.0",
+    "matplotlib>=3.4.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+# Make the `src` package importable in tests without an editable install.
+pythonpath = ["."]
+testpaths = ["tests"]

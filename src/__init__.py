@@ -13,10 +13,16 @@ Core Modules:
 - piecewise_interpolation: Segmented curves with different methods per segment
 
 Example Usage:
-    >>> from src.simple_bootstrap import bootstrap_curve, MarketSwap
-    >>> swaps = [MarketSwap(1, 0.03), MarketSwap(5, 0.035)]
-    >>> curve, info = bootstrap_curve(swaps)
-    >>> yield_3y = curve.yield_at_time(3.0)
+    >>> from src import LiborCurve, LiborSwap
+    >>> from src.swap_basics import create_annual_leg, create_quarterly_leg
+    >>> from src.libor_swaps import calculate_par_swap_rate_libor
+    >>> curve = LiborCurve(rate=0.04)
+    >>> fixed, floating = create_annual_leg(0, 5), create_quarterly_leg(0, 5)
+    >>> par_rate = calculate_par_swap_rate_libor(fixed, floating, curve)
+    >>> swap = LiborSwap(fixed, floating, par_rate, curve)
+    >>> pv = swap.pv_payer_swap()  # ~0 at par
+
+A runnable bootstrapping walkthrough lives in ``examples/quickstart.py``.
 
 Based on:
     "The Analytic Framework for Implying Yield Curves from Market Data"

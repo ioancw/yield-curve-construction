@@ -6,17 +6,24 @@ This module demonstrates the key differences between LIBOR and SOFR curves,
 and provides practical examples of the transition.
 """
 
+import os
+import sys
+
 import numpy as np
 import matplotlib.pyplot as plt
 from typing import Tuple
 
-from sofr_curves import (
-    SOFRCurve, SOFRFuture, SOFRSwap, 
+# Make the `src` package importable when running this script directly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.sofr_curves import (
+    SOFRCurve, SOFRFuture, SOFRSwap,
     SOFRCurveBootstrapper, value_sofr_swap
 )
-from libor_swaps import LiborCurve, LiborSwap
-from swap_basics import create_annual_leg, create_quarterly_leg
-from interpolation_methods import InterpolatedYieldCurve
+from src.libor_swaps import LiborCurve, LiborSwap
+from src.swap_basics import create_annual_leg, create_quarterly_leg
+from src.interpolation_methods import InterpolatedYieldCurve
+from src.io_utils import enable_utf8_stdout, output_path
 
 
 def create_comparison_curves() -> Tuple[LiborCurve, SOFRCurve]:
@@ -148,8 +155,8 @@ def compare_libor_sofr_visually():
     ax.grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.savefig('/mnt/user-data/outputs/libor_sofr_comparison.png', dpi=150, bbox_inches='tight')
-    
+    plt.savefig(output_path('libor_sofr_comparison.png'), dpi=150, bbox_inches='tight')
+
     return fig
 
 
@@ -280,6 +287,8 @@ def compare_market_conventions():
 
 
 if __name__ == "__main__":
+    enable_utf8_stdout()
+
     print("=" * 80)
     print(" COMPREHENSIVE LIBOR vs SOFR COMPARISON")
     print("=" * 80)

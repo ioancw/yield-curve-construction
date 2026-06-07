@@ -16,8 +16,13 @@ Key equations implemented:
 import numpy as np
 from typing import Dict, Tuple, Optional
 from dataclasses import dataclass
-from swap_basics import SwapLeg, DiscountCurve
-from libor_swaps import LiborCurve, LiborSwap
+
+try:  # package import
+    from .swap_basics import SwapLeg, DiscountCurve
+    from .libor_swaps import LiborCurve, LiborSwap
+except ImportError:  # script import
+    from swap_basics import SwapLeg, DiscountCurve
+    from libor_swaps import LiborCurve, LiborSwap
 
 
 @dataclass
@@ -341,7 +346,10 @@ def calculate_pv01(swap: LiborSwap,
 
 if __name__ == "__main__":
     from swap_basics import create_annual_leg, create_quarterly_leg
-    
+    from io_utils import enable_utf8_stdout
+
+    enable_utf8_stdout()
+
     print("=" * 70)
     print("Swap Sensitivity Calculations")
     print("=" * 70)

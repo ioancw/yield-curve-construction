@@ -17,14 +17,14 @@
 
 ### Core Implementation
 
-1. **[sofr_curves.py](computer:///mnt/user-data/outputs/sofr_curves.py)** ⭐
+1. **[sofr_curves.py](../src/sofr_curves.py)** ⭐
    - `SOFRCurve` class with compounding
    - `SOFRFuture` for futures contracts
    - `SOFRSwap` for OIS swaps
    - `SOFRCurveBootstrapper` for curve construction
    - Complete working example
 
-2. **[libor_sofr_comparison.py](computer:///mnt/user-data/outputs/libor_sofr_comparison.py)**
+2. **[libor_sofr_comparison.py](../examples/libor_sofr_comparison.py)**
    - Side-by-side comparison
    - Historical timeline
    - Market conventions table
@@ -32,7 +32,7 @@
 
 ### Visualizations
 
-- **[libor_sofr_comparison.png](computer:///mnt/user-data/outputs/libor_sofr_comparison.png)**
+- **[libor_sofr_comparison.png](../outputs/libor_sofr_comparison.png)**
   - Yield curves with credit spread
   - Discount curves
   - Forward rates comparison
@@ -197,8 +197,8 @@ From the comparison plot:
 ### Example 1: Bootstrap SOFR Curve
 
 ```python
-from sofr_curves import SOFRCurveBootstrapper, SOFRFuture, SOFRSwap
-from swap_basics import create_annual_leg, create_quarterly_leg
+from src.sofr_curves import SOFRCurveBootstrapper, SOFRFuture, SOFRSwap
+from src.swap_basics import create_annual_leg, create_quarterly_leg
 
 # 1. Create SOFR futures (from Bloomberg)
 futures = [
@@ -232,7 +232,7 @@ print(f"3M compounded: {curve.compounded_rate(0, 0.25):.3%}")
 ### Example 2: Price a SOFR Swap
 
 ```python
-from sofr_curves import value_sofr_swap
+from src.sofr_curves import value_sofr_swap
 
 # Create 7Y swap at 4.5% (off-market)
 swap = SOFRSwap(

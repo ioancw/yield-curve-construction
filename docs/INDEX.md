@@ -28,7 +28,7 @@ This runs a complete example showing:
 
 ### 1. **swap_basics.py** - Foundation
 ```python
-from swap_basics import (
+from src.swap_basics import (
     SwapLeg, DiscountCurve, InterestRateSwap,
     create_annual_leg, create_quarterly_leg,
     calculate_par_swap_rate
@@ -41,7 +41,7 @@ from swap_basics import (
 
 ### 2. **libor_swaps.py** - Libor Swaps
 ```python
-from libor_swaps import (
+from src.libor_swaps import (
     LiborCurve, LiborSwap,
     calculate_par_swap_rate_libor
 )
@@ -53,7 +53,7 @@ from libor_swaps import (
 
 ### 3. **swap_sensitivities.py** - Risk Measures
 ```python
-from swap_sensitivities import (
+from src.swap_sensitivities import (
     SwapSensitivityCalculator,
     Sensitivity,
     calculate_pv01
@@ -64,9 +64,10 @@ from swap_sensitivities import (
 
 ---
 
-### 4. **simple_bootstrap.py** - Curve Construction ⭐
+### 4. **examples/simple_bootstrap.py** - Curve Construction ⭐
 ```python
-from simple_bootstrap import (
+# Bootstrapping helpers live in examples/ (run scripts from the repo root).
+from examples.simple_bootstrap import (
     SimpleYieldCurve,
     MarketSwap,
     bootstrap_curve,
@@ -145,8 +146,8 @@ All show:
 ### Task 1: Bootstrap a Curve
 
 ```python
-from simple_bootstrap import bootstrap_curve, MarketSwap
-from swap_basics import create_annual_leg, create_quarterly_leg
+from examples.simple_bootstrap import bootstrap_curve, MarketSwap
+from src.swap_basics import create_annual_leg, create_quarterly_leg
 
 # Define market swaps
 swaps = [
@@ -167,8 +168,8 @@ print(f"5Y yield: {curve.yield_at_time(5):.4%}")
 ### Task 2: Price an Off-Market Swap
 
 ```python
-from simple_bootstrap import evaluate_swap_pv, MarketSwap
-from swap_basics import create_annual_leg, create_quarterly_leg
+from examples.simple_bootstrap import evaluate_swap_pv, MarketSwap
+from src.swap_basics import create_annual_leg, create_quarterly_leg
 
 # Define swap
 swap = MarketSwap(

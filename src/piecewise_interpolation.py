@@ -29,6 +29,16 @@ from dataclasses import dataclass
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
 
+try:  # package import
+    from .interpolation_methods import InterpolatedYieldCurve
+    from .io_utils import output_path
+except ImportError:  # script import
+    from interpolation_methods import InterpolatedYieldCurve
+    from io_utils import output_path
+
+# ``np.trapz`` was renamed ``np.trapezoid`` in NumPy 2.0 (old name deprecated).
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
 
 @dataclass
 class CurveSegment:
@@ -105,11 +115,18 @@ class PiecewiseYieldCurve:
             self.interpolators.append(interp)
     
     def _find_segment(self, t: float) -> int:
-        """Find which segment contains time t."""
+        """Find which segment contains time t.
+
+        Below the first segment we clamp to the first segment and above the
+        last we clamp to the last, so extrapolation always uses the nearest
+        segment rather than wrapping to the wrong end of the curve.
+        """
+        if t < self.segments[0].t_start:
+            return 0
         for i, seg in enumerate(self.segments):
             if seg.t_start <= t <= seg.t_end + 1e-10:
                 return i
-        # Extrapolate with last segment
+        # Above the last node: extrapolate with the last segment.
         return len(self.segments) - 1
     
     def forward_rate(self, t: float, dt: float = 0.01) -> float:
@@ -198,13 +215,17 @@ class PiecewiseYieldCurve:
             # Need to integrate across potentially multiple segments
             p = 1.0
             
-            # For each segment from 0 to t
+            # For each segment from 0 to t. Integration runs from t_current
+            # (which starts at 0), so the front stub [0, first_segment_start]
+            # is discounted using the first forward extrapolated flat back to
+            # t=0 - otherwise that stub is silently dropped and short-dated
+            # discount factors come out too high.
             t_current = 0.0
             for i in range(seg_idx + 1):
                 seg = self.segments[i]
-                
+
                 # Integration bounds for this segment
-                t_seg_start = max(t_current, seg.t_start)
+                t_seg_start = t_current
                 t_seg_end = min(t, seg.t_end)
                 
                 if t_seg_end > t_seg_start:
@@ -215,7 +236,7 @@ class PiecewiseYieldCurve:
                     f_grid = np.array([float(self.interpolators[i](s)) for s in t_grid])
                     
                     # Trapezoidal integration
-                    integral = np.trapz(f_grid, t_grid)
+                    integral = _trapezoid(f_grid, t_grid)
                     p *= np.exp(-integral)
                     
                     t_current = t_seg_end
@@ -367,8 +388,6 @@ def demonstrate_piecewise_interpolation():
     print("COMPARISON WITH UNIFORM CUBIC SPLINE")
     print("=" * 80)
     
-    from interpolation_methods import InterpolatedYieldCurve
-    
     # Create uniform curve (cubic everywhere on yields)
     all_times = np.concatenate([meeting_dates, swap_maturities[1:]])  # Avoid duplicate at 2Y
     all_yields = np.concatenate([meeting_forwards, swap_yields[1:]])  # Use forwards as yields (approximation)
@@ -505,12 +524,16 @@ def plot_piecewise_vs_uniform(piecewise_curve: PiecewiseYieldCurve,
     ax.grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.savefig(f'/mnt/user-data/outputs/{filename}', dpi=150, bbox_inches='tight')
-    
+    plt.savefig(output_path(filename), dpi=150, bbox_inches='tight')
+
     return fig
 
 
 if __name__ == "__main__":
+    from io_utils import enable_utf8_stdout
+
+    enable_utf8_stdout()
+
     # Run demonstration
     piecewise_curve, uniform_curve = demonstrate_piecewise_interpolation()
     

@@ -1,0 +1,12 @@
+# USD SOFR par swap rates (illustrative). Rates in percent.
+# Used by: python examples/fit_real_curve.py examples/data/par_swaps.csv
+tenor,rate
+1,4.20
+2,3.95
+3,3.85
+5,3.80
+7,3.82
+10,3.88
+15,3.95
+20,3.98
+30,3.95

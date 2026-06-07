@@ -1,0 +1,9 @@
+# USD SOFR par swap rates, long end (illustrative). Rates in percent.
+tenor,rate
+3,3.60
+5,3.70
+7,3.80
+10,3.88
+15,3.95
+20,3.98
+30,3.95

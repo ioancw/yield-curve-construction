@@ -261,6 +261,10 @@ def create_quarterly_leg(start_time: float,
 
 
 if __name__ == "__main__":
+    from io_utils import enable_utf8_stdout
+
+    enable_utf8_stdout()
+
     # Example: 5-year USD swap (annual fixed vs quarterly floating)
     print("=" * 60)
     print("Example: 5-Year Interest Rate Swap")

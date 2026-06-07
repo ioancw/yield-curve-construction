@@ -1,0 +1,11 @@
+# CME 3M SOFR futures strip (illustrative). price = 100 - implied 3M rate.
+# Used by: python examples/fit_sofr_futures_swaps.py examples/data/sofr_futures.csv examples/data/sofr_swaps.csv
+code,t_start,t_end,price
+SR3-1,0.25,0.50,95.70
+SR3-2,0.50,0.75,95.90
+SR3-3,0.75,1.00,96.10
+SR3-4,1.00,1.25,96.25
+SR3-5,1.25,1.50,96.35
+SR3-6,1.50,1.75,96.40
+SR3-7,1.75,2.00,96.42
+SR3-8,2.00,2.25,96.43

@@ -49,6 +49,9 @@ htmlcov/
 *.csv
 *.xlsx
 data/
+# ...but keep the sample quote files shipped with the examples
+!examples/data/
+!examples/data/*.csv
 
 # Output plots (commit example plots only)
 *.png
